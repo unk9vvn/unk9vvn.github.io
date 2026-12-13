@@ -24,3 +24,7 @@
   * [Service Dependency Mapping](model/system-mapping/service-dependency-mapping.md)
   * [System Dependency Mapping](model/system-mapping/system-dependency-mapping.md)
   * [System Vulnerability Assessment](model/system-mapping/system-vulnerability-assessment.md)
+
+***
+
+* [D3 AVE(1)](d3-ave-1.md)
