@@ -21,6 +21,10 @@
 
 {% embed url="https://socialcatfish.com/" %}
 
+{% embed url="https://usersearch.com/" %}
+
+UserSearch supports manual username, email and phone research across public and premium data in one platform. Some username searches need no account; full access requires an account, and premium data is paid.
+
 {% embed url="http://www.addresses.com/" %}
 
 {% embed url="https://golookup.com/" %}
