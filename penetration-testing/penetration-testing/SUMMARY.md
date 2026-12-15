@@ -11,7 +11,7 @@
   * [Identify Application Entry Points](web/readme/identify-application-entry-points.md)
   * [Map Execution Paths](web/readme/map-execution-paths.md)
   * [Fingerprint Web Application Framework](web/readme/fingerprint-web-application-framework.md)
-  * [map application architecture](web/readme/map-application-architecture.md)
+  * [Map Application Architecture](web/readme/map-application-architecture.md)
 * [Open Source Intelligence](web/open-source-intelligence/README.md)
   * [People Investigation](web/open-source-intelligence/people-investigation.md)
   * [Infrastructure](web/open-source-intelligence/infrastructure.md)
@@ -133,8 +133,6 @@
   * [Insufficient Logging and Monitoring](web/api-attacks/insufficient-logging-and-monitoring.md)
 
 ## Mobile
-
-***
 
 * [General Concepts](general-concepts/README.md)
   * [Mobile Application Taxonomy](general-concepts/mobile-application-taxonomy.md)
