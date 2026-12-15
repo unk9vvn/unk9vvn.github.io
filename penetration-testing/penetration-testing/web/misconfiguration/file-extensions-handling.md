@@ -119,15 +119,8 @@ done
 
 #### [Katana](https://github.com/projectdiscovery/katana) & [FFUF](https://github.com/ffuf/ffuf)
 
-{% hint style="info" %}
-Create Script
-{% endhint %}
-
 ```bash
-sudo nano ext-fuzzer.sh
-```
-
-```bash
+bash <<'BASH'
 #!/bin/bash
 
 if [ "$#" -ne 1 ]; then
@@ -206,14 +199,7 @@ ffuf -w "$URLS_FILE":URL \
 
 # Clean up temporary files
 rm -f "$KATANA_OUTPUT" "$URLS_FILE" "$COOKIE_FILE" "$PAYLOAD_FILE"
-```
-
-{% hint style="info" %}
-Run Script
-{% endhint %}
-
-```bash
-sudo chmod +x ext-smart-fuzzer.sh;sudo ./ext-smart-fuzzer.sh $WEBSITE
+BASH
 ```
 
 ### File Upload <a href="#file-upload" id="file-upload"></a>
@@ -234,15 +220,8 @@ fuxploider -u $WEBSITE --form-action /upload
 Fuzz Extension & Content-Type
 {% endhint %}
 
-{% hint style="info" %}
-Create Script
-{% endhint %}
-
 ```bash
-sudo nano fuzz-uploader.sh
-```
-
-```bash
+bash <<'BASH'
 #!/bin/bash
 
 # Check if upload URL is provided
@@ -374,12 +353,5 @@ for FILE in $FILES; do
 done
 
 echo "All files have been tested with all content types."
-```
-
-{% hint style="info" %}
-Run Script
-{% endhint %}
-
-```bash
-sudo chmod +x fuzz-uploader.sh;sudo ./fuzz-uploader.sh $WEBSITE/upload
+BASH
 ```
