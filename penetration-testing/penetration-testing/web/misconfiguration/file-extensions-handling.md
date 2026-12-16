@@ -119,14 +119,16 @@ done
 
 #### [Katana](https://github.com/projectdiscovery/katana) & [FFUF](https://github.com/ffuf/ffuf)
 
-#### Fuzz Extension
+{% hint style="info" %}
+Fuzz Extension
+{% endhint %}
 
 {% hint style="info" %}
 Create Script
 {% endhint %}
 
 ```bash
-sudo nano upload-smart-fuzzer.sh
+sudo nano upload-ext-fuzzer.sh
 ```
 
 ```bash
@@ -215,7 +217,7 @@ Run Script
 {% endhint %}
 
 ```bash
-sudo chmod +x backup-fuzzer.sh;sudo ./backup-fuzzer.sh $WEBSITE
+sudo chmod +x upload-ext-fuzzer.sh;sudo ./upload-ext-fuzzer.sh $WEBSITE
 ```
 
 ### File Upload <a href="#file-upload" id="file-upload"></a>
@@ -235,6 +237,14 @@ fuxploider -u $WEBSITE --form-action /upload
 {% hint style="info" %}
 Fuzz Extension & Content-Type
 {% endhint %}
+
+{% hint style="info" %}
+Create Script
+{% endhint %}
+
+```bash
+sudo nano upload-ext-ct-fuzzer.sh
+```
 
 ```bash
 #!/bin/bash
@@ -369,4 +379,12 @@ done
 
 echo "All files have been tested with all content types."
 BASH
+```
+
+{% hint style="info" %}
+Run Script
+{% endhint %}
+
+```bash
+sudo chmod +x upload-ext-ct-fuzzer.sh;sudo ./upload-ext-ct-fuzzer.sh $WEBSITE
 ```
