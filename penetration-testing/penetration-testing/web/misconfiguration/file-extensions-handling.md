@@ -119,8 +119,17 @@ done
 
 #### [Katana](https://github.com/projectdiscovery/katana) & [FFUF](https://github.com/ffuf/ffuf)
 
+#### Fuzz Extension
+
+{% hint style="info" %}
+Create Script
+{% endhint %}
+
 ```bash
-bash <<'BASH'
+sudo nano upload-smart-fuzzer.sh
+```
+
+```bash
 #!/bin/bash
 
 if [ "$#" -ne 1 ]; then
@@ -199,7 +208,14 @@ ffuf -w "$URLS_FILE":URL \
 
 # Clean up temporary files
 rm -f "$KATANA_OUTPUT" "$URLS_FILE" "$COOKIE_FILE" "$PAYLOAD_FILE"
-BASH
+```
+
+{% hint style="info" %}
+Run Script
+{% endhint %}
+
+```bash
+sudo chmod +x backup-fuzzer.sh;sudo ./backup-fuzzer.sh $WEBSITE
 ```
 
 ### File Upload <a href="#file-upload" id="file-upload"></a>
@@ -221,7 +237,6 @@ Fuzz Extension & Content-Type
 {% endhint %}
 
 ```bash
-bash <<'BASH'
 #!/bin/bash
 
 # Check if upload URL is provided
