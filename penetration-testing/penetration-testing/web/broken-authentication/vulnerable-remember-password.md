@@ -859,7 +859,7 @@ if [ -z "$LOGIN" ]; then
 fi
 
 # Fetch HTML
-HTML=$(curl -s "$LOGIN")
+HTML=$(curl -s -L "$LOGIN")
 FORM=$(echo "$HTML" | sed -n '/<form/,/<\/form>/p' | head -n 100)
 
 # CAPTCHA / reCAPTCHA Check
@@ -1152,7 +1152,7 @@ if [ -z "$LOGIN" ]; then
 fi
 
 # Fetch HTML
-HTML=$(curl -s "$LOGIN")
+HTML=$(curl -s -L "$LOGIN")
 FORM=$(echo "$HTML" | sed -n '/<form/,/<\/form>/p' | head -n 100)
 
 # CAPTCHA / reCAPTCHA Check

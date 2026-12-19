@@ -947,7 +947,7 @@ if [ -z "$LOGIN" ]; then
     exit 1
 fi
 
-HTML=$(curl -s "$LOGIN")
+HTML=$(curl -s -L "$LOGIN")
 FORM=$(echo "$HTML" | sed -n '/<form/,/<\/form>/p' | head -n 100)
 
 # CAPTCHA check
@@ -1148,7 +1148,7 @@ if [ -z "$LOGIN" ]; then
     exit 1
 fi
 
-HTML=$(curl -s "$LOGIN")
+HTML=$(curl -s -L "$LOGIN")
 FORM=$(echo "$HTML" | sed -n '/<form/,/<\/form>/p' | head -n 100)
 
 # CAPTCHA check
@@ -1402,7 +1402,7 @@ if [ -z "$LOGIN" ]; then
     exit 1
 fi
 
-HTML=$(curl -s "$LOGIN")
+HTML=$(curl -s -L "$LOGIN")
 FORM=$(echo "$HTML" | sed -n '/<form/,/<\/form>/p' | head -n 100)
 
 # CAPTCHA check
