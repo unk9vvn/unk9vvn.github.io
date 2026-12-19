@@ -2,13 +2,58 @@
 
 ## Check List
 
-* [ ] Review the applications’ configurations set across the network and validate that they are not vulnerable.
-* [ ] Validate that used frameworks and systems are secure and not susceptible to known vulnerabilities due to unmaintained software or default settings and credentials.
-* [ ] Ensure that defaults and known files have been removed.
-* [ ] Review and validate the policy files.
-* [ ] Review the Content-Security-Policy header or meta element to identify misconfigurations.
-* [ ] Make sure application paths are configured correctly.
-* [ ] Assess that the access control configuration for the storage services is properly in place.
+* [ ] Define the authorized scope, collection window, and responsible owner.
+* [ ] Identify network devices, hosts, operating systems, and exposed services.
+* [ ] Collect hardware, network, and device configuration metadata.
+* [ ] Inventory operating system settings, services, packages, and startup items.
+* [ ] Identify installed applications, versions, configuration locations, and runtime settings.
+* [ ] Record local users, groups, privileges, file permissions, and service identities.
+* [ ] Collect security controls and policy settings without changing them.
+* [ ] Record configuration files, registry settings, policy objects, and management sources.
+* [ ] Store results in a controlled repository or CMDB.
+* [ ] Create a timestamped baseline and compare later snapshots.
+* [ ] Investigate configuration drift and document approved exceptions.
+* [ ] Protect collected data because configuration exports may contain sensitive information.
+
+## Methodology
+
+{% stepper %}
+{% step %}
+Define authorized targets, credentials, collection methods, exclusions, and operational limits.
+{% endstep %}
+
+{% step %}
+Identify network devices, hosts, operating systems, and services using approved discovery methods.
+{% endstep %}
+
+{% step %}
+Gather configuration data from hardware, network devices, operating systems, applications, and security controls.
+{% endstep %}
+
+{% step %}
+Standardize configuration records, asset identifiers, timestamps, field names, and output formats.
+{% endstep %}
+
+{% step %}
+Verify collection completeness, permissions, timestamps, data accuracy, and source reliability.
+{% endstep %}
+
+{% step %}
+Save collected configuration data in a secure repository or CMDB with appropriate access controls and retention policies.
+{% endstep %}
+
+{% step %}
+Create and preserve an approved configuration snapshot for each asset or asset group.
+{% endstep %}
+
+{% step %}
+**Compare current configurations against approved baselines and identify unexpected or unauthorized changes.**
+{% endstep %}
+
+{% step %}
+Document configuration findings, evidence, identified deviations, collection limitations, and follow-up actions.
+{% endstep %}
+{% endstepper %}
 
 ## Cheat Sheet
 
