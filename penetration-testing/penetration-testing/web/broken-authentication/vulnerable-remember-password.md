@@ -847,6 +847,9 @@ if ! command -v katana &>/dev/null; then
     color_print GREEN "[+] katana installed"
 fi
 
+# URL-encode helper using jq (@uri)
+urlencode() { jq -sRr @uri <<<"$1"; }
+
 # Find Login Page
 LOGIN=$(katana -u "$URL" -depth 3 -silent | \
 grep -iE "/(login|signin|sign-in|auth|user/login|admin/login|my-account|account|wp-login\.php)(/)?$" | \
@@ -902,8 +905,8 @@ REMEMBER_INPUT=$(echo "$FORM" | grep -oiE '<input[^>]+>' | grep -iE 'type=["'\''
     grep -iE 'name=["'\'']?[^"'\'' ]*(remember|remember_me|rememberme|stay_logged|persist|keep[^"'\'']*login)' | head -1)
 
 if [ -n "$REMEMBER_INPUT" ]; then
-    REMEMBER_FIELD=$(echo "$REMEMBER_INPUT" | grep -oiE 'name=["'\'']?\K[^"'\'' ]+')
-    REMEMBER_VAL_ATTR=$(echo "$REMEMBER_INPUT" | grep -oiE 'value=["'\'']?\K[^"'\'' ]+')
+    REMEMBER_FIELD=$(echo "$REMEMBER_INPUT" | grep -oiP 'name=["'\'']?\K[^"'\'' ]+')
+    REMEMBER_VAL_ATTR=$(echo "$REMEMBER_INPUT" | grep -oiP 'value=["'\'']?\K[^"'\'' ]+')
     [ -n "$REMEMBER_VAL_ATTR" ] && REMEMBER_VALUE="$REMEMBER_VAL_ATTR"
 fi
 
@@ -927,10 +930,18 @@ if [ -z "$CSRF_FIELD" ] && [ -n "$HIDDEN_INPUTS" ]; then
     CSRF_VALUE=$(echo "$HIDDEN_INPUTS" | grep -oiP 'value=["'\'']?\K[^"'\'' ]+' | head -1)
 fi
 
-# Prepre POST Data
-DATA="${USERNAME_FIELD}=${USER}&${PASSWORD_FIELD}=${PASS}"
-[ -n "$CSRF_FIELD" ] && [ -n "$CSRF_VALUE" ] && DATA="${CSRF_FIELD}=${CSRF_VALUE}&${DATA}"
-[ -n "$REMEMBER_FIELD" ] && DATA="${DATA}&${REMEMBER_FIELD}=${REMEMBER_VALUE}"
+# Prepare POST data (URL-encoded values)
+enc_user=$(urlencode "$USER")
+enc_pass=$(urlencode "$PASS")
+DATA="${USERNAME_FIELD}=${enc_user}&${PASSWORD_FIELD}=${enc_pass}"
+if [ -n "$CSRF_FIELD" ] && [ -n "$CSRF_VALUE" ]; then
+    enc_csrf=$(urlencode "$CSRF_VALUE")
+    DATA="${CSRF_FIELD}=${enc_csrf}&${DATA}"
+fi
+if [ -n "$REMEMBER_FIELD" ]; then
+    enc_remember_val=$(urlencode "$REMEMBER_VALUE")
+    DATA="${DATA}&${REMEMBER_FIELD}=${enc_remember_val}"
+fi
 
 # Extract Cookies
 COOKIES=$(curl -s -I "$URL" \
@@ -938,9 +949,6 @@ COOKIES=$(curl -s -I "$URL" \
   | sed -E 's/^Set-Cookie: //I' \
   | cut -d';' -f1 \
   | grep -i 'PHPSESSID')
-
-# Extract only domain and port
-HOST=$(echo "$URL" | sed -E 's~^https?://([^/]+).*~\1~')
 
 # Headers
 HEADERS=(
@@ -961,11 +969,12 @@ HEADERS=(
 # Check remember-password related vulnerabilities (login + cookies/body)
 VULN_FOUND=0
 color_print CYAN "[*] Checking remember-password related vulnerabilities..."
-tmp_headers=$(mktemp) tmp_body=$(mktemp)
-trap "rm -f '$tmp_headers' '$tmp_body'" RETURN
+tmp_headers=$(mktemp)
+tmp_body=$(mktemp)
+trap "rm -f '$tmp_headers' '$tmp_body'" EXIT
 curl -s -S -D "$tmp_headers" -o "$tmp_body" -X "$METHOD" "$FULL_ACTION" "${HEADERS[@]}" --data-raw "$DATA" -L --max-time 15 2>/dev/null || true
 login_headers=$(cat "$tmp_headers" 2>/dev/null)
-login_response=$(cat "$tmp_body" 2>/dev/null)
+login_response=$(LC_ALL=C tr -d '\000' < "$tmp_body")
 
 login_user=""
 while IFS= read -r pair; do
@@ -997,7 +1006,7 @@ while IFS= read -r line; do
         echo "$line" | grep -qi 'Secure' || { color_print YELLOW "[!] Auth cookie without Secure (HTTPS): $cookie_name"; VULN_FOUND=1; }
     fi
 done <<< "$(echo "$login_headers" | grep -i '^Set-Cookie:')"
-
+ 
 if [[ -n "$REMEMBER_FIELD" ]] && echo "$login_headers" | grep -qi '^Set-Cookie:'; then
     color_print YELLOW "[!] Remember-me was sent; response sets cookie(s)."
     VULN_FOUND=1
