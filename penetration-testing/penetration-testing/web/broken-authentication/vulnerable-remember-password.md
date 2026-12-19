@@ -2,7 +2,16 @@
 
 ## Check List
 
-* [ ] Validate that the generated session is managed securely and do not put the user’s credentials in danger.
+* [ ] Validate that passwords are not stored in plaintext.
+* [ ] Validate that passwords are not stored in Base64 or any other recoverable format.
+* [ ] Validate that authentication tokens are stored securely.
+* [ ] Validate that authentication tokens are randomly generated and unpredictable.
+* [ ] Validate that token expiration is enforced on the server side.
+* [ ] Validate that authentication tokens are invalidated after logout.
+* [ ] Validate that authentication tokens are invalidated after password changes.
+* [ ] Validate that cookies are configured with appropriate `HttpOnly`, `Secure`, and `SameSite` attributes.
+* [ ] Validate that the application is protected against Cross-Site Request Forgery (CSRF).
+* [ ] Validate that the application is protected against Clickjacking.
 
 ## Methodology
 
