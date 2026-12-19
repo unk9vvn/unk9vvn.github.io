@@ -254,7 +254,7 @@ HEADERS=(
 )
 
 # Extract cookies
-COOKIES=$(curl -s -I "$WEBSITE" | awk 'BEGIN {IGNORECASE=1} /^set-cookie:/ {print substr($0, 13)}' | awk -F';' '{print $1}' | tr '\n' '; ' | sed 's/; $//')
+COOKIES=$(curl -s -L -I "$WEBSITE" | awk 'BEGIN {IGNORECASE=1} /^set-cookie:/ {print substr($0, 13)}' | awk -F';' '{print $1}' | tr '\n' '; ' | sed 's/; $//')
 
 # Append cookies if available
 if [[ -n "$COOKIES" ]]; then

@@ -532,7 +532,7 @@ USERLIST="$2"
 PASSLIST="$3"
 
 # Fetch login page HTML
-HTML=$(curl -s "$URL")
+HTML=$(curl -s -L "$URL")
 
 # Extract the first form block (up to </form>)
 FORM=$(echo "$HTML" | sed -n '/<form/,/<\/form>/p' | head -n 50)
@@ -660,7 +660,7 @@ USERLIST="$2"
 PASSLIST="$3"
 
 # Fetch login page HTML
-HTML=$(curl -s "$URL")
+HTML=$(curl -s -L "$URL")
 
 # Extract the first form block (up to </form>)
 FORM=$(echo "$HTML" | sed -n '/<form/,/<\/form>/p' | head -n 50)
@@ -789,7 +789,7 @@ URL="$1"
 USERLIST="$2"
 
 # Fetch login page HTML
-HTML=$(curl -s "$URL")
+HTML=$(curl -s -L "$URL")
 
 # Extract the first form block (up to </form>)
 FORM=$(echo "$HTML" | sed -n '/<form/,/<\/form>/p' | head -n 50)

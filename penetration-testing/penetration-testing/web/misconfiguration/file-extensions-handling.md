@@ -3,7 +3,7 @@
 ## Check List
 
 * [ ] Ensure that defaults and known files have been removed.
-* [ ] Dirbust sensitive file extensions, or extensions that might contain raw data (e.g. scripts, raw data, credentials, etc.).
+* [ ] DIRbust sensitive file extensions, or extensions that might contain raw data (e.g. scripts, raw data, credentials, etc.).
 * [ ] Validate that no system framework bypasses exist on the rules set.
 
 ### Methodology
@@ -378,7 +378,6 @@ for FILE in $FILES; do
 done
 
 echo "All files have been tested with all content types."
-BASH
 ```
 
 {% hint style="info" %}

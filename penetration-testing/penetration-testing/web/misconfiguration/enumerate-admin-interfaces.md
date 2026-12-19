@@ -40,7 +40,8 @@ curl $WEBSITE/robots.txt
 
 #### [Google](https://www.google.com/)
 
-<pre class="language-bash"><code class="lang-bash">inurl:admin |
+```bash
+inurl:admin |
 inurl:adminstrator |
 inurl:admin-panel |
 inurl:admin-dashboard |
@@ -52,8 +53,8 @@ inurl:adminpanel |
 inurl:login |
 intitle:admin |
 intitle:login
-<strong>site:$WEBSITE
-</strong></code></pre>
+site:$WEBSITE
+```
 
 #### [Censys](https://search.censys.io/)
 

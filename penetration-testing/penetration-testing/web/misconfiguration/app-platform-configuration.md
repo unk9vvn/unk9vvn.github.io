@@ -559,7 +559,7 @@ ngrok tcp 4444 >/dev/null 2>&1 &
 ```
 
 {% hint style="info" %}
-Define ENV Ngrok
+Define env Ngrok
 {% endhint %}
 
 ```bash
