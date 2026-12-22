@@ -5681,6 +5681,7 @@ blue_team()
 
 		# Fix GOROOT
 		unset GOROOT
+		export GOPROXY='https://proxy.golang.org|direct'
 
 		# env Define
 		export GOPATH="$HOME/go"
