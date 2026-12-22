@@ -5653,6 +5653,69 @@ EOF
 # blue team tools
 blue_team()
 {
+	echo -e "${YELLOW}# --------------------------------------------Model-Blue-Team---------------------------------------- #${RESET}"
+
+	# install Repository Tools
+	apt_installer debsecan 
+
+	# install Python3 pip
+	# harden_pip=""
+	# pip_installer "Harden" "Blue-Team" "$harden_pip"
+
+	# install Nodejs NPM
+	# harden_npm=""
+	# npm_installer "Harden" "Blue-Team" "$harden_npm"
+
+	# install Ruby GEM
+	# harden_gem=""
+	# gem_installer "Harden" "Blue-Team" "$harden_gem"
+
+	# install Golang
+	# harden_golang=""
+	# go_installer "Harden" "Blue-Team" "$harden_golang"
+
+ 	# install vuls
+	if [ ! -d "/usr/share/vuls" ]; then
+		local name="vuls"
+		apt install -y git make gcc sqlite3 wget ca-certificates golang-go 
+
+		# Fix GOROOT
+		unset GOROOT
+
+		# env Define
+		export GOPATH="$HOME/go"
+		export GOBIN="$GOPATH/bin"
+		export PATH="$PATH:$GOBIN"
+
+		# Create DIR
+		mkdir -p "/usr/share/$name"
+		cd "/usr/share/$name"
+
+		# Install Vuls components
+        for TOOL in go-cve-dictionary goval-dictionary gost go-kev go-cti vuls; do
+            if ! command -v "$TOOL" &>/dev/null; then
+                printf "[*] Installing %s ...\n" "$TOOL"
+
+                if [[ "$TOOL" == "vuls" ]]; then
+                    REPO="future-architect"
+                else
+                    REPO="vulsio"
+                fi
+
+                if [[ ! -d "$TOOL/.git" ]]; then
+                    git clone --depth 1 "https://github.com/$REPO/$TOOL.git" /usr/share/$TOOL
+                fi
+
+                make -C "$TOOL" install
+                sudo install -m 755 "$GOBIN/$TOOL" /usr/local/bin/
+            fi
+        done
+
+        menu_entry "Harden" "Blue-Team" "$name" "$exec_shell $name -h"
+        success "Successfully Installed $name"
+	fi
+
+
 	echo -e "${YELLOW}# -------------------------------------------Harden-Blue-Team---------------------------------------- #${RESET}"
 
 	# install Repository Tools
