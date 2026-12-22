@@ -5674,43 +5674,27 @@ blue_team()
 	# harden_golang=""
 	# go_installer "Harden" "Blue-Team" "$harden_golang"
 
- 	# install vuls
-	if [ ! -d "/usr/share/vuls" ]; then
-		local name="vuls"
-		apt install -y git make gcc sqlite3 wget ca-certificates golang-go 
+ 	# Install Vuls
+ 	if [ ! -d "/usr/share/vuls" ]; then
+     	local name="vuls"
+     	local host="$(hostname -I | awk '{print $1}')"
+     	local user="${SUDO_USER:-$(id -un)}"
+     	git clone https://github.com/vulsio/vulsctl.git /usr/share/$name
+     	cd /usr/share/$name/docker
+     	./update-all.sh
 
-		# Fix GOROOT
-		unset GOROOT
-		export GOPROXY='https://proxy.golang.org|direct'
-
-		# env Define
-		export GOPATH="$HOME/go"
-		export GOBIN="$GOPATH/bin"
-		export PATH="$PATH:$GOBIN"
-
-		# Create DIR
-		mkdir -p "/usr/share/$name"
-		cd "/usr/share/$name"
-
-		# Install Vuls components
-        for TOOL in go-cve-dictionary goval-dictionary gost go-kev go-cti vuls; do
-            if ! command -v "$TOOL" &>/dev/null; then
-                printf "[*] Installing %s ...\n" "$TOOL"
-
-                if [[ "$TOOL" == "vuls" ]]; then
-                    REPO="future-architect"
-                else
-                    REPO="vulsio"
-                fi
-
-                if [[ ! -d "$TOOL/.git" ]]; then
-                    git clone --depth 1 "https://github.com/$REPO/$TOOL.git" /usr/share/$TOOL
-                fi
-
-                make -C "$TOOL" install
-                sudo install -m 755 "$GOBIN/$TOOL" /usr/local/bin/
-            fi
-        done
+     	# Touch Config
+     	if [ ! -f "/usr/share/$name/docker/config.toml" ]; then
+         	cat > "/usr/share/$name/docker/config.toml" << EOF
+[servers]
+[servers.hostos]
+host            = "$host"
+port            = "22"
+user            = "$user"
+sshConfigPath   = "/root/.ssh/config"
+keyPath         = "/root/.ssh/id_rsa"
+EOF
+     	fi
 
         menu_entry "Harden" "Blue-Team" "$name" "$exec_shell $name -h"
         success "Successfully Installed $name"
