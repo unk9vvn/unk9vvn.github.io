@@ -1,15 +1,5 @@
 #!/bin/bash
-ver="5.0"
-
-# Global variables (menu paths: XDG base dirs, same on Ubuntu and Kali)
-export GOPROXY="https://goproxy.cn,direct"
-USERS="${SUDO_USER:-$(ls /home 2>/dev/null | head -1)}"
-LAN=$(hostname -I | awk '{print $1}')
-BASE="/home/$USERS"
-CONFIG_MENU="$BASE/.config/menus"
-IMAGES="$BASE/.local/share/images"
-APPLICATIONS="$BASE/.local/share/applications"
-DESKTOP_DIRECTORIES="$BASE/.local/share/desktop-directories"
+readonly VER="6.0"
 
 # Color definitions
 readonly GREEN="\033[32m"
@@ -43,75 +33,58 @@ info()
     echo -e "${BLUE}[*] $1${RESET}"
 }
 
-# Check if the script is run as root
-if [[ $EUID -ne 0 ]]; then
-    warning "This script must be run as root..."
-else
-    # Required packages
-    REQUIRED_PACKAGES=(wget curl git net-tools gnupg apt-transport-https unzip alacarte locate ca-certificates debsig-verify xmlstarlet)
-
-    # Check if apt cache is older than 7 days
-    APT_CACHE="/var/lib/apt/periodic/update-success-stamp"
-    if [ ! -f "$APT_CACHE" ] || [ "$(find "$APT_CACHE" -mtime +6 2>/dev/null)" ]; then
-        info "System not updated in the last 7 days. Updating now."
-        apt update;apt upgrade -qy;apt dist-upgrade -qy;apt autoremove -qy;apt autoclean
-    else
-        success "System is up-to-date (within 7 days). Skipping update."
-    fi
-
-    # Install missing packages only
-    info "Checking and installing required packages."
-    for pkg in "${REQUIRED_PACKAGES[@]}"; do
-        if ! dpkg -s "$pkg" &>/dev/null; then
-            warning "Installing missing package: $pkg"
-            apt install -qy "$pkg"
-        else
-            success "Package already installed: $pkg"
-        fi
-    done
-fi
-
-# Display ASCII art logo
+# Display art logo
 logo()
 {
-    reset;clear
-    echo -e  "${GREEN}                            --/osssssssssssso/--                    "
-    echo -e  "${GREEN}                        -+sss+-+--os.yo:++/.o-/sss+-                "
-    echo -e  "${GREEN}                     /sy+++-.h.-dd++m+om/s.h.hy/:+oys/              "
-    echo -e  "${GREEN}                  .sy/// h/h-:d-y:/+-/+-+/-s/sodooh:///ys.          "
-    echo -e  "${GREEN}                -ys-ss/:y:so-/osssso++++osssso+.oo+/s-:o.sy-        "
-    echo -e  "${GREEN}              -ys:oossyo/+oyo/:-:.-:.:/.:/-.-:/syo/+/s+:oo:sy-      "
-    echo -e  "${GREEN}             /d/:-soh/-+ho-.:::--:- .os: -:-.:-/::sy+:+ysso+:d/     "
-    echo -e  "${GREEN}            sy-..+oo-+h:--:..hy+y/  :s+.  /y/sh..:/-:h+-oyss:.ys    "
-    echo -e  "${WHITE}           ys :+oo/:d/   .m-yyyo/- - -:   .+oyhy-N.   /d::yosd.sy   "
-    echo -e  "${WHITE}          oy.++++//d.  ::oNdyo:     .--.     :oyhN+-:  .d//s//y.ys  "
-    echo -e  "${WHITE}         :m-y+++//d-   dyyy++::-. -.o.-+.- .-::/+hsyd   -d/so+++.m: "
-    echo -e  "${WHITE}        -d/-/+++.m-  /.ohso- ://:///++++///://:  :odo.+  -m.syoo:/d-"
-    echo -e  "${WHITE}        :m-+++y:y+   smyms-   -//+/-ohho-/+//-    omsmo   +y s+oy-m:"
-    echo -e  "${WHITE}        sy:+++y-N-  -.dy+:...-- :: ./hh/. :: --...//hh.:  -N-o+/:-so"
-    echo -e  "${WHITE}        yo-///s-m   odohd.-.--:/o.-+/::/+-.o/:--.--hd:ho   m-s+++-+y"
-    echo -e  "${WHITE}        yo::/+o-m   -yNy/:  ...:+s.//:://.s+:...  :/yNs    m-h++++oy"
-    echo -e  "${WHITE}        oy/hsss-N-  oo:oN-   .-o.:ss:--:ss:.o-.   -My-oo  -N-o+++.so"
-    echo -e  "${WHITE}        :m :++y:y+   sNMy+: -+/:.--:////:--.:/+- -+hNNs   +y-o++o-m:"
-    echo -e  "${WHITE}        -d/::+o+.m-  -:/+ho:.       -//-       ./sdo::-  -m-o++++/d-"
-    echo -e  "${WHITE}         :m-yo++//d- -ommMo//        -:        +oyNhmo- -d//s+++-m: "
-    echo -e  "${WHITE}          oy /o++//d.  -::/oMss-   -+++s     :yNy+/:   .d//y+---ys  "
-    echo -e  "${WHITE}           ys--+o++:d/ -/sdmNysNs+/./-//-//hNyyNmmy+- /d-+y--::sy   "
-    echo -e    "${RED}            sy:..ooo-+h/--.-//odm/hNh--yNh+Ndo//-./:/h+-so+:+/ys    "
-    echo -e    "${RED}             /d-o.ssy+-+yo:/:/:-:+sho..ohs/-:://::oh+.h//syo-d/     "
-    echo -e    "${RED}              -ys-oosyss:/oyy//::..-.--.--:/.//syo+-ys//o/.sy-      "
-    echo -e    "${RED}                -ys.sooh+d-s:+osssysssosssssso:/+/h:/yy/.sy-        "
-    echo -e    "${RED}                  .sy/:os.h--d/o+-/+:o:/+.+o:d-y+h-o+-+ys.          "
-    echo -e    "${RED}                     :sy+:+ s//sy-y.-h-m/om:s-y.++/+ys/             "
-    echo -e    "${RED}                        -+sss+/o/ s--y.s+/:++-+sss+-                "
-    echo -e    "${RED}                            --/osssssssssssso/--                    "
-    echo -e   "${BLUE}                                  Unk9vvN                           "
-    echo -e "${YELLOW}                             unk9vvn.github.io                      "
-    echo -e   "${CYAN}                              Linux Elite ${ver}                    "
+    reset
+    clear
+    echo -e "${GREEN}                            --/osssssssssssso/--                    "
+    echo -e "${GREEN}                        -+sss+-+--os.yo:++/.o-/sss+-                "
+    echo -e "${GREEN}                     /sy+++-.h.-dd++m+om/s.h.hy/:+oys/              "
+    echo -e "${GREEN}                  .sy/// h/h-:d-y:/+-/+-+/-s/sodooh:///ys.          "
+    echo -e "${GREEN}                -ys-ss/:y:so-/osssso++++osssso+.oo+/s-:o.sy-        "
+    echo -e "${GREEN}              -ys:oossyo/+oyo/:-:.-:.:/.:/-.-:/syo/+/s+:oo:sy-      "
+    echo -e "${GREEN}             /d/:-soh/-+ho-.:::--:- .os: -:-.:-/::sy+:+ysso+:d/     "
+    echo -e "${GREEN}            sy-..+oo-+h:--:..hy+y/  :s+.  /y/sh..:/-:h+-oyss:.ys    "
+    echo -e "${WHITE}           ys :+oo/:d/   .m-yyyo/- - -:   .+oyhy-N.   /d::yosd.sy   "
+    echo -e "${WHITE}          oy.++++//d.  ::oNdyo:     .--.     :oyhN+-:  .d//s//y.ys  "
+    echo -e "${WHITE}         :m-y+++//d-   dyyy++::-. -.o.-+.- .-::/+hsyd   -d/so+++.m: "
+    echo -e "${WHITE}        -d/-/+++.m-  /.ohso- ://:///++++///://:  :odo.+  -m.syoo:/d-"
+    echo -e "${WHITE}        :m-+++y:y+   smyms-   -//+/-ohho-/+//-    omsmo   +y s+oy-m:"
+    echo -e "${WHITE}        sy:+++y-N-  -.dy+:...-- :: ./hh/. :: --...//hh.:  -N-o+/:-so"
+    echo -e "${WHITE}        yo-///s-m   odohd.-.--:/o.-+/::/+-.o/:--.--hd:ho   m-s+++-+y"
+    echo -e "${WHITE}        yo::/+o-m   -yNy/:  ...:+s.//:://.s+:...  :/yNs    m-h++++oy"
+    echo -e "${WHITE}        oy/hsss-N-  oo:oN-   .-o.:ss:--:ss:.o-.   -My-oo  -N-o+++.so"
+    echo -e "${WHITE}        :m :++y:y+   sNMy+: -+/:.--:////:--.:/+- -+hNNs   +y-o++o-m:"
+    echo -e "${WHITE}        -d/::+o+.m-  -:/+ho:.       -//-       ./sdo::-  -m-o++++/d-"
+    echo -e "${WHITE}         :m-yo++//d- -ommMo//        -:        +oyNhmo- -d//s+++-m: "
+    echo -e "${WHITE}          oy /o++//d.  -::/oMss-   -+++s     :yNy+/:   .d//y+---ys  "
+    echo -e "${WHITE}           ys--+o++:d/ -/sdmNysNs+/./-//-//hNyyNmmy+- /d-+y--::sy   "
+    echo -e "${RED}            sy:..ooo-+h/--.-//odm/hNh--yNh+Ndo//-./:/h+-so+:+/ys      "
+    echo -e "${RED}             /d-o.ssy+-+yo:/:/:-:+sho..ohs/-:://::oh+.h//syo-d/       "
+    echo -e "${RED}              -ys-oosyss:/oyy//::..-.--.--:/.//syo+-ys//o/.sy-        "
+    echo -e "${RED}                -ys.sooh+d-s:+osssysssosssssso:/+/h:/yy/.sy-          "
+    echo -e "${RED}                  .sy/:os.h--d/o+-/+:o:/+.+o:d-y+h-o+-+ys.            "
+    echo -e "${RED}                     :sy+:+ s//sy-y.-h-m/om:s-y.++/+ys/               "
+    echo -e "${RED}                        -+sss+/o/ s--y.s+/:++-+sss+-                  "
+    echo -e "${RED}                            --/osssssssssssso/--                      "
+    echo -e "${BLUE}                                  Unk9vvN                            "
+    echo -e "${YELLOW}                          https://unk9vvn.com                      "
+    echo -e "${CYAN}                             Linux Elite ${VER}                      "
     echo -e "\n"
 }
 
-# menu creator
+# Global variables (menu paths: XDG base dirs, same on Ubuntu and Kali)
+export GOPROXY="https://goproxy.cn,direct"
+USERS="${SUDO_USER:-$(ls /home 2>/dev/null | head -1)}"
+LAN=$(hostname -I | awk '{print $1}')
+BASE="/home/$USERS"
+CONFIG_MENU="$BASE/.config/menus"
+IMAGES="$BASE/.local/share/images"
+APPLICATIONS="$BASE/.local/share/applications"
+DESKTOP_DIRECTORIES="$BASE/.local/share/desktop-directories"
+
+# 
 create_menu()
 {
     local TOPIC_MENU="$1"
@@ -306,6 +279,13 @@ menu_entry()
     local tool="$3"
     local command="$4"
     local dir="$APPLICATIONS/Unk9vvN/${category}/${sub_category}"
+
+	# XFCE (Kali) uses the custom nested menu, so entries are scoped to XFCE.
+	if [ "$ID" = "kali" ]; then
+		menu_only_show_in="XFCE"
+	else
+		menu_only_show_in=""
+	fi
 
     # Category-based desktop entry (freedesktop menu spec): the file carries its
     # own Categories= key and OnlyShowIn=XFCE, so the XFCE menu picks it up with
@@ -6833,63 +6813,20 @@ main()
     
 				# install snap
 				snap install powershell --classic;snap install rustup --classic
-
 				;;
 			*) error "Unsupported OS detected: $ID"
 			;;
 		esac
 
-		# A working terminal-exec wrapper for the menu launchers: kali-menu's
-		# exec-in-shell exists on a Kali XFCE desktop; on Ubuntu/GNOME or a
-		# minimal install it does not, so fall back to a portable wrapper that
-		# runs the command in the terminal and keeps the window open.
-		if [ ! -x "$exec_shell" ]; then
-			cat > /usr/local/bin/unk9vvn-exec-in-shell <<'WRAP'
-#!/bin/bash
-"$@"
-echo
-read -rp "Press Enter to close..."
-WRAP
-			chmod +x /usr/local/bin/unk9vvn-exec-in-shell
-			exec_shell="/usr/local/bin/unk9vvn-exec-in-shell"
-		fi
-
-		# XFCE (Kali) uses the custom nested menu, so entries are scoped to XFCE.
-		# On Ubuntu's default GNOME they must stay unscoped or they get hidden;
-		# the tools then appear as searchable entries in the app grid.
-		if [ "$ID" = "kali" ]; then
-			menu_only_show_in="XFCE"
-		else
-			menu_only_show_in=""
-		fi
-
-		# Base packages across dev, virtualization, web, multimedia and desktop.
-		# Installed one-by-one so a single broken or conflicting package cannot
-		# abort the whole set (common on rolling Kali). python2 (removed from the
-		# archives) and rustup (conflicts with the distro cargo/rustc) are omitted.
-		APT_PACKAGES=(
-		    build-essential g++ gcc clang cmake automake autoconf pkg-config
-		    mingw-w64 golang qtchooser default-jdk
-		    nodejs npm python3 python3-full python3-pip pypy3-venv
-		    dotnet-sdk-6.0 mono-complete mono-devel rlwrap
-		    docker.io docker-compose open-vm-tools
-		    apache2 mariadb-server php tomcat10
-		    imagemagick exiftool exiv2 pngcrush ffmpeg zipalign xxd
-		    gnome-terminal apt-utils htop nload bleachbit remmina
-		    filezilla thunderbird code cmatrix wine winetricks winbind
-		    redis-tools p7zip p7zip-full rar zip
-		)
-		for pkg in "${APT_PACKAGES[@]}"; do
-		    if apt-get install -qy "$pkg"; then
-		        success "Installed $pkg"
-		    else
-		        warning "Skipped (unavailable or conflicting): $pkg"
-		    fi
-		done
+		# install Repository Tools
+		apt_installer build-essential g++ gcc clang cmake automake autoconf pkg-config mingw-w64 golang qtchooser \
+			default-jdk nodejs npm python3 python3-full python3-pip pypy3-venv nodejs npm python3 python3-full \
+			python3-pip pypy3-venv dotnet-sdk-6.0 mono-complete mono-devel rlwrap docker.io docker-compose open-vm-tools \
+		    apache2 mariadb-server php tomcat10 imagemagick exiftool exiv2 pngcrush ffmpeg zipalign xxd gnome-terminal \
+			apt-utils htop nload bleachbit remmina filezilla thunderbird code cmatrix wine winetricks winbind redis-tools \
+			p7zip p7zip-full rar zip
 
 		# install Python2 pip (only when a python2 interpreter is actually
-		# present; python2 is gone from current archives, so this is normally
-		# skipped instead of erroring out)
 		if command -v python2.7 >/dev/null 2>&1 && [ ! -f "/usr/local/bin/pip2" ]; then
 			wget https://bootstrap.pypa.io/pip/2.7/get-pip.py -O /tmp/get-pip.py;python2.7 /tmp/get-pip.py;rm -f /tmp/get-pip.py;apt reinstall -qy python3-pip
 		fi
@@ -6897,7 +6834,6 @@ WRAP
 		# upgrade pips
 		command -v pip2 >/dev/null 2>&1 && pip2 install --upgrade pip
 		pip3 install --upgrade pip --break-system-packages
-
 	fi
 
 	# install linux-elite
@@ -6922,14 +6858,8 @@ cd /usr/share/$name;bash $name.sh "\$@"
 EOF
 		chmod +x /usr/bin/$name
 		success "Successfully Updating $name"
-		if bash -n /usr/share/$name/$name.sh 2>/dev/null; then
-			bash /usr/share/$name/$name.sh
-		else
-			warning "Updated $name failed a syntax check (incomplete download?); not running it"
-		fi
 	fi
 }
-
 
 menu
 main
