@@ -43,13 +43,15 @@
 ```bash
 rg --files --hidden --no-ignore / 2>/dev/null |
 rg -i '\.(pdf|doc|docx|docm|odt|rtf|txt|md|markdown|csv|tsv|xls|xlsx|xlsm|ppt|pptx|pptm|odp|ods|xml|json|yaml|yml|log|html|htm|epub)$' \
-> document-ripgrep.txt
+> /tmp/document-ripgrep.txt
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
 ```powershell
-rg --files --hidden --no-ignore C:\ 2>nul | rg -i "\.(pdf|doc|docx|docm|odt|rtf|txt|md|markdown|csv|tsv|xls|xlsx|xlsm|ppt|pptx|pptm|odp|ods|xml|json|yaml|yml|log|html|htm|epub)$" > document-ripgrep.txt
+rg --files --hidden --no-ignore C:\ 2>$null |
+rg -i '\.(pdf|doc|docx|docm|odt|rtf|txt|md|markdown|csv|tsv|xls|xlsx|xlsm|ppt|pptx|pptm|odp|ods|xml|json|yaml|yml|log|html|htm|epub)$' |
+    Set-Content -Encoding UTF8 "$env:TEMP\documents-ripgrep.txt"
 ```
 {% endtab %}
 {% endtabs %}
@@ -63,13 +65,15 @@ rg --files --hidden --no-ignore C:\ 2>nul | rg -i "\.(pdf|doc|docx|docm|odt|rtf|
 ```bash
 rg --files --hidden --no-ignore / 2>/dev/null |
 rg -i '\.(db|sqlite|sqlite3|mdb|accdb|dbf|mdf|ldf|ndf|ibd|myd|myi|bson|wt)$' \
-> databases-ripgrep.txt
+> /tmp/databases-ripgrep.txt
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
 ```powershell
-rg --files --hidden --no-ignore C:\ 2>nul | rg -i "\.(db|sqlite|sqlite3|mdb|accdb|dbf|mdf|ldf|ndf|ibd|myd|myi|bson|wt)$" > database-ripgrep.txt
+rg --files --hidden --no-ignore C:\ 2>$null |
+rg -i '\.(db|sqlite|sqlite3|mdb|accdb|dbf|mdf|ldf|ndf|ibd|myd|myi|bson|wt)$' |
+Out-File -FilePath "$env:TEMP\database-ripgrep.txt" -Encoding utf8
 ```
 {% endtab %}
 {% endtabs %}

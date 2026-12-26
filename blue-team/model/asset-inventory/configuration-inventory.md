@@ -37,22 +37,6 @@
 {% step %}
 **Discover Hardware Configuration Interfaces**
 {% endstep %}
-
-{% step %}
-**Discover Remote Management Sources**
-{% endstep %}
-
-{% step %}
-**Record Configuration Locations**
-{% endstep %}
-
-{% step %}
-**Consolidate Inventory Records**
-{% endstep %}
-
-{% step %}
-**Document Discovery Limitations**
-{% endstep %}
 {% endstepper %}
 
 ### Cheat Sheet
@@ -262,25 +246,7 @@ Get-ChildItem "C:\PHP" -Recurse -Filter "*fpm*" -ErrorAction SilentlyContinue
 {% endtab %}
 {% endtabs %}
 
-##### BIND DNS
-
-{% tabs %}
-{% tab title="Linux" %}
-```bash
-ls -lah /etc/bind/
-ls -lah /var/cache/bind/
-ls -lah /var/named/
-```
-{% endtab %}
-
-{% tab title="Windows" %}
-```powershell
-Get-ChildItem "$env:SystemRoot\System32\dns" -Force -ErrorAction SilentlyContinue
-```
-{% endtab %}
-{% endtabs %}
-
-##### DNS Client
+##### DNS
 
 {% tabs %}
 {% tab title="Linux" %}
