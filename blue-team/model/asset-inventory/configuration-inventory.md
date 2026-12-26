@@ -57,6 +57,8 @@
 
 ### Cheat Sheet
 
+#### Configuration Resource
+
 ##### SSH
 
 {% tabs %}
