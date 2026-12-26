@@ -122,8 +122,6 @@ foreach ($Root in $SnmpRoots) {
 
 **4. Query SNMP information**
 
-When an approved SNMP client is installed and configured:
-
 ```powershell
 snmpwalk -v3 -l authPriv -u $env:SNMP_USER $TARGET 1.3.6.1.2.1.1
 ```
