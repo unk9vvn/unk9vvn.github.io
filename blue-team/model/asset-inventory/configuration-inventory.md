@@ -62,14 +62,14 @@
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-cat /etc/ssh/sshd_config
+ls -lah /etc/ssh/
+ls -lah /etc/ssh/sshd_config.d/
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
 ```powershell
-Get-Service sshd
-Get-Content "C:\ProgramData\ssh\sshd_config"
+Get-ChildItem "C:\ProgramData\ssh" -Force
 ```
 {% endtab %}
 {% endtabs %}
@@ -79,14 +79,15 @@ Get-Content "C:\ProgramData\ssh\sshd_config"
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-cat /etc/redis/redis.conf
+ls -lah /etc/redis/
+ls -lah /etc/redis/*.conf
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
 ```powershell
-Get-Service Redis
-Get-ChildItem "C:\ProgramData\Redis" -Force
+Get-ChildItem "C:\ProgramData\Redis" -Force -ErrorAction SilentlyContinue
+Get-ChildItem "C:\Program Files\Redis" -Force -ErrorAction SilentlyContinue
 ```
 {% endtab %}
 {% endtabs %}
@@ -96,15 +97,16 @@ Get-ChildItem "C:\ProgramData\Redis" -Force
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-ls /etc/nginx/
+ls -lah /etc/nginx/
+ls -lah /etc/nginx/conf.d/
+ls -lah /etc/nginx/sites-available/
+ls -lah /etc/nginx/sites-enabled/
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
 ```powershell
-Get-Service nginx
-Get-ChildItem "C:\nginx\conf" -Force
-Get-Content "C:\nginx\conf\nginx.conf"
+Get-ChildItem "C:\nginx\conf" -Force -ErrorAction SilentlyContinue
 ```
 {% endtab %}
 {% endtabs %}
@@ -114,15 +116,17 @@ Get-Content "C:\nginx\conf\nginx.conf"
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-ls /etc/apache2/
+ls -lah /etc/apache2/
+ls -lah /etc/apache2/sites-available/
+ls -lah /etc/apache2/sites-enabled/
+ls -lah /etc/httpd/
+ls -lah /etc/httpd/conf.d/
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
 ```powershell
-Get-Service Apache*
-Get-ChildItem "C:\Apache24\conf" -Force
-Get-Content "C:\Apache24\conf\httpd.conf"
+Get-ChildItem "C:\Apache24\conf" -Force -ErrorAction SilentlyContinue
 ```
 {% endtab %}
 {% endtabs %}
@@ -132,14 +136,15 @@ Get-Content "C:\Apache24\conf\httpd.conf"
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-cat /etc/mysql/my.cnf
+ls -lah /etc/mysql/
+ls -lah /etc/mysql/conf.d/
+ls -lah /etc/mysql/mysql.conf.d/
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
 ```powershell
-Get-Service MySQL*
-Get-ChildItem "C:\ProgramData\MySQL" -Recurse -Filter "*.ini"
+Get-ChildItem "C:\ProgramData\MySQL" -Recurse -Force -ErrorAction SilentlyContinue
 ```
 {% endtab %}
 {% endtabs %}
@@ -149,14 +154,16 @@ Get-ChildItem "C:\ProgramData\MySQL" -Recurse -Filter "*.ini"
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-cat /etc/mysql/mariadb.conf.d/
+ls -lah /etc/mysql/
+ls -lah /etc/mysql/mariadb.conf.d/
+ls -lah /etc/my.cnf.d/
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
 ```powershell
-Get-Service MariaDB*
-Get-ChildItem "C:\Program Files\MariaDB" -Recurse -Filter "my.ini"
+Get-ChildItem "C:\Program Files\MariaDB" -Recurse -Force -ErrorAction SilentlyContinue
+Get-ChildItem "C:\ProgramData\MariaDB" -Force -ErrorAction SilentlyContinue
 ```
 {% endtab %}
 {% endtabs %}
@@ -166,14 +173,14 @@ Get-ChildItem "C:\Program Files\MariaDB" -Recurse -Filter "my.ini"
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-cat /etc/postgresql/postgresql.conf
+ls -lah /etc/postgresql/
+ls -lah /var/lib/postgresql/
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
 ```powershell
-Get-Service postgresql*
-Get-ChildItem "C:\Program Files\PostgreSQL" -Recurse -Include "postgresql.conf","pg_hba.conf"
+Get-ChildItem "C:\Program Files\PostgreSQL" -Recurse -Include "postgresql.conf","pg_hba.conf","pg_ident.conf" -ErrorAction SilentlyContinue
 ```
 {% endtab %}
 {% endtabs %}
@@ -183,15 +190,16 @@ Get-ChildItem "C:\Program Files\PostgreSQL" -Recurse -Include "postgresql.conf",
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-cat /etc/docker/daemon.json
+ls -lah /etc/docker/
+ls -lah /root/.docker/
+ls -lah /home/*/.docker/
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
 ```powershell
-Get-Service com.docker.service
-Get-Content "$env:ProgramData\Docker\config\daemon.json" -ErrorAction SilentlyContinue
-docker info
+Get-ChildItem "$env:ProgramData\Docker" -Force -ErrorAction SilentlyContinue
+Get-ChildItem "$env:USERPROFILE\.docker" -Force -ErrorAction SilentlyContinue
 ```
 {% endtab %}
 {% endtabs %}
@@ -201,14 +209,15 @@ docker info
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-cat /etc/containerd/config.toml
+ls -lah /etc/containerd/
+ls -lah /etc/containerd/config.toml.d/
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
 ```powershell
-Get-Service containerd -ErrorAction SilentlyContinue
 Get-ChildItem "$env:ProgramFiles\containerd" -Force -ErrorAction SilentlyContinue
+Get-ChildItem "$env:ProgramData\containerd" -Force -ErrorAction SilentlyContinue
 ```
 {% endtab %}
 {% endtabs %}
@@ -218,15 +227,18 @@ Get-ChildItem "$env:ProgramFiles\containerd" -Force -ErrorAction SilentlyContinu
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-ls -la /etc/php/
-php --ini
+ls -lah /etc/php/
+ls -lah /etc/php/*/
+ls -lah /etc/php/*/cli/
+ls -lah /etc/php/*/fpm/
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
 ```powershell
-php --ini
-where.exe php
+Get-Command php -ErrorAction SilentlyContinue
+Get-ChildItem "C:\PHP" -Force -ErrorAction SilentlyContinue
+Get-ChildItem "$env:ProgramData\PHP" -Force -ErrorAction SilentlyContinue
 ```
 {% endtab %}
 {% endtabs %}
@@ -236,13 +248,14 @@ where.exe php
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-ls -la /etc/php/*/fpm/pool.d/
+ls -lah /etc/php/*/fpm/
+ls -lah /etc/php/*/fpm/pool.d/
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
 ```powershell
-Get-Service | Where-Object {$_.Name -match "php"}
+Get-ChildItem "C:\PHP" -Recurse -Filter "*fpm*" -ErrorAction SilentlyContinue
 ```
 {% endtab %}
 {% endtabs %}
@@ -252,31 +265,33 @@ Get-Service | Where-Object {$_.Name -match "php"}
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-cat /etc/bind/named.conf
+ls -lah /etc/bind/
+ls -lah /var/cache/bind/
+ls -lah /var/named/
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
 ```powershell
-Get-Service DNS -ErrorAction SilentlyContinue
-Get-DnsServerZone -ErrorAction SilentlyContinue
+Get-ChildItem "$env:SystemRoot\System32\dns" -Force -ErrorAction SilentlyContinue
 ```
 {% endtab %}
 {% endtabs %}
 
-##### DNS
+##### DNS Client
 
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-cat /etc/resolv.conf
+ls -lah /etc/resolv.conf
+ls -lah /etc/systemd/resolved.conf
+ls -lah /etc/NetworkManager/conf.d/
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
 ```powershell
-Get-DnsClientServerAddress
-Get-DnsClientGlobalSetting
+Get-ChildItem "HKLM:\SYSTEM\CurrentControlSet\Services\Dnscache\Parameters" -ErrorAction SilentlyContinue
 ```
 {% endtab %}
 {% endtabs %}
@@ -286,7 +301,8 @@ Get-DnsClientGlobalSetting
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-cat /etc/samba/smb.conf
+ls -lah /etc/samba/
+ls -lah /var/lib/samba/
 ```
 {% endtab %}
 
@@ -303,14 +319,17 @@ Get-SmbShare
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-cat /etc/crontab
+ls -lah /etc/cron.d/
+ls -lah /etc/cron.daily/
+ls -lah /etc/cron.hourly/
+ls -lah /var/spool/cron/
+ls -lah /var/spool/cron/crontabs/
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
 ```powershell
-Get-ScheduledTask
-Get-ScheduledTask | Select-Object TaskName,TaskPath,State
+Get-ChildItem "$env:SystemRoot\System32\Tasks" -Recurse -Force
 ```
 {% endtab %}
 {% endtabs %}
@@ -320,14 +339,14 @@ Get-ScheduledTask | Select-Object TaskName,TaskPath,State
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-ls -la /etc/ufw/
+ls -lah /etc/ufw/
+ls -lah /etc/ufw/applications.d/
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
 ```powershell
-Get-NetFirewallProfile
-Get-NetFirewallRule
+Get-ChildItem "HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy" -ErrorAction SilentlyContinue
 ```
 {% endtab %}
 {% endtabs %}
@@ -337,13 +356,14 @@ Get-NetFirewallRule
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-cat /etc/fail2ban/jail.conf
+ls -lah /etc/fail2ban/
+ls -lah /etc/fail2ban/jail.d/
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
 ```powershell
-Get-Service *fail2ban* -ErrorAction SilentlyContinue
+Get-ChildItem "C:\Program Files\Fail2ban" -Force -ErrorAction SilentlyContinue
 ```
 {% endtab %}
 {% endtabs %}
@@ -353,14 +373,13 @@ Get-Service *fail2ban* -ErrorAction SilentlyContinue
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-cat /etc/postfix/main.cf
+ls -lah /etc/postfix/
+ls -lah /var/spool/postfix/
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
-```powershell
-Get-Service | Where-Object {$_.Name -match "smtp|mail"}
-```
+Not applicable - Postfix is primarily a Unix-like mail transfer agent.
 {% endtab %}
 {% endtabs %}
 
@@ -369,14 +388,16 @@ Get-Service | Where-Object {$_.Name -match "smtp|mail"}
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-ls -la /etc/openvpn/
+ls -lah /etc/openvpn/
+ls -lah /etc/openvpn/server/
+ls -lah /etc/openvpn/client/
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
 ```powershell
-Get-Service *OpenVPN*
 Get-ChildItem "C:\Program Files\OpenVPN\config" -Force -ErrorAction SilentlyContinue
+Get-ChildItem "C:\Program Files\OpenVPN\config-auto" -Force -ErrorAction SilentlyContinue
 ```
 {% endtab %}
 {% endtabs %}
@@ -386,14 +407,14 @@ Get-ChildItem "C:\Program Files\OpenVPN\config" -Force -ErrorAction SilentlyCont
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-cat /etc/snmp/snmpd.conf
+ls -lah /etc/snmp/
+ls -lah /var/lib/snmp/
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
 ```powershell
-Get-Service *SNMP*
-Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Services\SNMP\Parameters" -ErrorAction SilentlyContinue
+Get-ChildItem "HKLM:\SYSTEM\CurrentControlSet\Services\SNMP\Parameters" -ErrorAction SilentlyContinue
 ```
 {% endtab %}
 {% endtabs %}
@@ -403,8 +424,10 @@ Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Services\SNMP\Parameters" -Erro
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-cat /etc/default/grub
-ls -la /etc/grub.d/
+ls -lah /etc/default/grub
+ls -lah /etc/grub.d/
+ls -lah /boot/grub/
+ls -lah /boot/grub2/
 ```
 {% endtab %}
 
@@ -415,20 +438,19 @@ bcdedit /enum all
 {% endtab %}
 {% endtabs %}
 
-##### Sysctl / Network Parameters
+##### Sysctl
 
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-cat /etc/sysctl.conf
-ls -la /etc/sysctl.d/
+ls -lah /etc/sysctl.conf
+ls -lah /etc/sysctl.d/
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
 ```powershell
-netsh interface tcp show global
-Get-NetIPConfiguration
+Get-ChildItem "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters" -ErrorAction SilentlyContinue
 ```
 {% endtab %}
 {% endtabs %}
@@ -438,7 +460,8 @@ Get-NetIPConfiguration
 {% tabs %}
 {% tab title="Linux" %}
 ```bash
-cat /etc/audit/auditd.conf
+ls -lah /etc/audit/
+ls -lah /etc/audit/rules.d/
 ```
 {% endtab %}
 
@@ -452,16 +475,49 @@ auditpol /get /category:*
 ##### Group Policy
 
 {% tabs %}
+{% tab title="Windows" %}
+```powershell
+Get-ChildItem "$env:SystemRoot\System32\GroupPolicy" -Recurse -Force -ErrorAction SilentlyContinue
+Get-ChildItem "$env:SystemRoot\System32\GroupPolicyUsers" -Recurse -Force -ErrorAction SilentlyContinue
+```
+{% endtab %}
+{% endtabs %}
+
+##### Active Directory Domain Services
+
+{% tabs %}
 {% tab title="Linux" %}
 ```bash
-ls -la /etc/
+ls -lah /etc/samba/
+ls -lah /var/lib/samba/
+ls -lah /var/lib/samba/private/
 ```
 {% endtab %}
 
 {% tab title="Windows" %}
-```cmd
-gpresult /r
-gpresult /h "%TEMP%\gpresult.html"
+```powershell
+Get-ChildItem "$env:SystemRoot\NTDS" -Force -ErrorAction SilentlyContinue
+Get-ChildItem "$env:SystemRoot\SYSVOL" -Force -ErrorAction SilentlyContinue
+Get-ChildItem "$env:SystemRoot\SYSVOL\sysvol" -Force -ErrorAction SilentlyContinue
+```
+{% endtab %}
+{% endtabs %}
+
+##### SIM / Mobile Broadband
+
+{% tabs %}
+{% tab title="Linux" %}
+```bash
+ls -lah /etc/ModemManager/
+ls -lah /var/lib/ModemManager/
+ls -lah /etc/NetworkManager/system-connections/
+```
+{% endtab %}
+
+{% tab title="Windows" %}
+```powershell
+Get-ChildItem "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WWAN" -ErrorAction SilentlyContinue
+netsh mbn show interfaces
 ```
 {% endtab %}
 {% endtabs %}
