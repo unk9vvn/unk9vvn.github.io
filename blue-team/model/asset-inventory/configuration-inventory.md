@@ -68,65 +68,26 @@ SNMP provides access to structured management information exposed by network dev
 **1. Identify SNMP service availability**
 
 ```bash
-sudo nmap -sU -sV -p 161 --script snmp-info TARGET
+sudo nmap -sU -sV -p 161 --script snmp-info $TARGET
 ```
 
-**2. Configure SNMPv3 credentials securely**
-
-Create or edit:
+**2. Identify system management information**
 
 ```bash
-mkdir -p ~/.snmp
-chmod 700 ~/.snmp
-nano ~/.snmp/snmp.conf
+snmpwalk -v3 -l authPriv -u "$SNMP_USER" $TARGET 1.3.6.1.2.1.1
 ```
 
-Example:
-
-```ini
-defVersion 3
-defSecurityName SNMP_USER
-defSecurityLevel authPriv
-defAuthType SHA
-defAuthPassphrase REPLACE_WITH_AUTH_SECRET
-defPrivType AES
-defPrivPassphrase REPLACE_WITH_PRIVACY_SECRET
-```
-
-Restrict access:
+**3. Identify network interface information**
 
 ```bash
-chmod 600 ~/.snmp/snmp.conf
+snmpwalk -v3 -l authPriv -u "$SNMP_USER" $TARGET 1.3.6.1.2.1.2
 ```
 
-**3. Identify system management information**
-
-```bash
-snmpwalk -v3 -l authPriv -u "$SNMP_USER" TARGET 1.3.6.1.2.1.1
-```
-
-**4. Identify network interface information**
-
-```bash
-snmpwalk -v3 -l authPriv -u "$SNMP_USER" TARGET 1.3.6.1.2.1.2
-```
-
-**5. Identify available MIB information**
+**4. Identify available MIB information**
 
 ```bash
 snmptranslate -Tp
 ```
-
-**Common SNMP OID locations**
-
-| OID              | Description        |
-| ---------------- | ------------------ |
-| `1.3.6.1.2.1.1`  | System information |
-| `1.3.6.1.2.1.2`  | Network interfaces |
-| `1.3.6.1.2.1.25` | Host resources     |
-| `1.3.6.1.2.1.47` | Entity MIB         |
-
-Vendor-specific OIDs should be identified from the corresponding vendor MIB documentation.
 {% endtab %}
 
 {% tab title="Windows" %}
@@ -164,16 +125,14 @@ foreach ($Root in $SnmpRoots) {
 When an approved SNMP client is installed and configured:
 
 ```powershell
-snmpwalk.exe -v3 -l authPriv -u $env:SNMP_USER TARGET 1.3.6.1.2.1.1
+snmpwalk -v3 -l authPriv -u $env:SNMP_USER $TARGET 1.3.6.1.2.1.1
 ```
 
 **5. Identify network interface information**
 
 ```powershell
-snmpwalk.exe -v3 -l authPriv -u $env:SNMP_USER TARGET 1.3.6.1.2.1.2
+snmpwalk -v3 -l authPriv -u $env:SNMP_USER $TARGET 1.3.6.1.2.1.2
 ```
-
-Configure SNMPv3 credentials using the selected client's secure configuration mechanism. Do not put authentication or privacy secrets directly in command arguments.
 {% endtab %}
 {% endtabs %}
 
@@ -371,8 +330,6 @@ Get-ItemProperty `
     Select-Object DisplayName, DisplayVersion, Publisher
 ```
 
-Repeat for the `WOW6432Node` and current-user uninstall locations when required.
-
 **3. Identify application and service paths**
 
 ```powershell
@@ -470,8 +427,6 @@ curl --fail --silent --show-error \
     --cacert /path/to/approved-ca.pem \
     https://BMC_HOST/redfish/v1/
 ```
-
-The Redfish service root identifies the management API entry point. Follow documented read-only resource links to discover supported resources.
 {% endtab %}
 
 {% tab title="Windows" %}
@@ -503,10 +458,6 @@ Invoke-RestMethod `
     -Uri 'https://BMC_HOST/redfish/v1/' `
     -Method Get
 ```
-
-Use a trusted certificate chain and the vendor-supported authentication mechanism. Do not disable certificate validation.
-
-The available Redfish resources depend on the hardware vendor and firmware implementation.
 {% endtab %}
 {% endtabs %}
 
@@ -617,7 +568,5 @@ if (Test-Path -LiteralPath $SecurityPolicyPath) {
         Select-Object -ExpandProperty FullName
 }
 ```
-
-These commands identify common local policy sources. Domain Group Policy and centrally managed policy sources may exist outside the local system and should be recorded as separate management sources when known.
 {% endtab %}
 {% endtabs %}
