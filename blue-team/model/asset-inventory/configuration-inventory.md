@@ -97,6 +97,19 @@ Get-ChildItem "C:\nginx\conf" -Force -ErrorAction SilentlyContinue
 {% endtab %}
 {% endtabs %}
 
+##### IIS
+
+{% tabs %}
+{% tab title="Windows" %}
+```powershell
+Get-ChildItem "$env:windir\System32\inetsrv\config" -Force
+Get-ChildItem "$env:windir\System32\inetsrv\config\schema" -Force
+Get-ChildItem "$env:windir\System32\inetsrv\config\redirection.config" -Force
+Get-ChildItem "$env:windir\System32\inetsrv\config\applicationHost.config" -Force
+```
+{% endtab %}
+{% endtabs %}
+
 ##### Apache
 
 {% tabs %}
